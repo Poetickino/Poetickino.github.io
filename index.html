@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para kay Ezther Angelrose</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Great+Vibes&family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-soft: #ffe4e1;
+            --pink-dark: #8b4352;
+            --accent: #ff69b4;
+            --butterfly: #ff99cc;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--pink-soft);
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Front Screen */
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #fff0f5 0%, #ffe4e1 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            cursor: pointer;
+            transition: 0.8s ease-in-out;
+        }
+
+        .envelope-box {
+            text-align: center;
+            animation: heartbeat 2s infinite;
+        }
+
+        .envelope-icon { font-size: 90px; }
+
+        #overlay h2 {
+            font-family: 'Great Vibes', cursive;
+            color: var(--pink-dark);
+            font-size: 2rem;
+            margin-top: 15px;
+        }
+
+        /* Main Letter */
+        .container {
+            width: 90%;
+            max-width: 380px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 20px 20px 60px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 3px solid white;
+            
+            opacity: 0;
+            transform: translateX(-150%) scale(0.5) rotate(-10deg);
+            display: none;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .pop-out-animation {
+            display: block;
+            animation: popFromSide 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popFromSide {
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1) rotate(0deg);
+            }
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            color: var(--pink-dark);
+            font-size: 2.2rem;
+            margin: 0;
+        }
+
+        .cake-container {
+            font-size: 80px;
+            margin: 15px 0;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .letter-content {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: #5d2e37;
+            text-align: center;
+        }
+
+        .signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.5rem;
+            color: var(--pink-dark);
+            margin-top: 20px;
+        }
+
+        /* Falling Hearts & Flowers */
+        .falling-item {
+            position: fixed;
+            top: -10%;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) translateX(80px) rotate(360deg);
+            }
+        }
+
+        /* 🦋 FLYING BUTTERFLY */
+        .butterfly {
+            position: fixed;
+            font-size: 40px;
+            z-index: 5;
+            pointer-events: none;
+            animation: fly 8s linear infinite;
+        }
+
+        @keyframes fly {
+            0% { transform: translate(-50px, 100px) rotate(0deg); }
+            25% { transform: translate(25vw, -50px) rotate(15deg); }
+            50% { transform: translate(50vw, 50px) rotate(-10deg); }
+            75% { transform: translate(75vw, -30px) rotate(10deg); }
+            100% { transform: translate(110vw, 20px) rotate(0deg); }
+        }
+
+        /* 📜 HIDDEN LOVE LETTER ON SIDE */
+        .hidden-letter {
+            position: fixed;
+            right: -320px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 280px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px 0 0 15px;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            z-index: 20;
+            transition: right 0.8s ease;
+            border-left: 4px solid var(--accent);
+        }
+
+        .hidden-letter.show {
+            right: 0;
+        }
+
+        .hidden-letter h3 {
+            font-family: 'Great Vibes', cursive;
+            color: var(--accent);
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+
+        .hidden-letter p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.1rem;
+            color: #5d2e37;
+            line-height: 1.4;
+        }
+
+        .toggle-btn {
+            position: absolute;
+            left: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--accent);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px 0 0 10px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* ✨ SMALL SECRET LETTER BUTTON */
+        .secret-btn-container {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 30;
+        }
+
+        .secret-button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(255, 105, 180, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .secret-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 3px 10px rgba(255, 105, 180, 0.4);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="overlay" onclick="openSurprise()">
+        <div class="envelope-box">
+            <div class="envelope-icon">🎁</div>
+            <h2>A message for Ezther...</h2>
+            <p style="font-family: 'Quicksand'; color: #b07d88;">(Click to open)</p>
+        </div>
+    </div>
+
+    <!-- 📜 HIDDEN LOVE LETTER -->
+    <div class="hidden-letter" id="sideLetter">
+        <button class="toggle-btn" onclick="toggleLetter()">💌</button>
+        <h3>My Secret Love</h3>
+        <p>Every day with you is a gift. You are not just special you are the most beautiful part of my life. I hope you feel all the love I carry for you today and forever. You make my world brighter just by being you. I am sorry I cannot celebrate with you right now. I am currently living in Japan. I miss you so much and I wish I could be there to hug you tight and celebrate your special day together. No matter how far apart we are you are always in my heart. ❤️</p>
+    </div>
+
+    <!-- ✨ SMALL SECRET LETTER BUTTON -->
+    <div class="secret-btn-container" id="secretBtn" style="display: none;">
+        <button class="secret-button" onclick="toggleLetter()">💌 Open / Close Secret</button>
+    </div>
+
+    <div class="container" id="mainLetter">
+        <h1>Happy Birthday!</h1>
+        
+        <div class="cake-container">🎂</div>
+
+        <div class="letter-content">
+            <p>Happy Birthday! Today is a day to celebrate the wonderful person you are your kindness your strength and the light you bring to everyone around you. You have a unique ability to make people feel valued and loved and that is something truly special.</p>
+            
+            <p>On your special day I hope you take a moment to appreciate how much you mean to others and how much you mean to yourself. May this year bring you joy growth and all the happiness you deserve.</p>
+            
+            <p>Wishing you a day filled with love laughter and the company of those who cherish you. May your dreams come true and may your heart remain full of hope and positivity. You are an amazing individual and I am so grateful to know you. Happy Birthday Ezther Angelrose!</p>
+        </div>
+
+        <div class="signature">
+            With love and warm wishes,<br>
+            <strong>Diñeros Prince Euqinu G.</strong>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-piano-1240.mp3" type="audio/mpeg">
+    
+
+    <script>
+        function openSurprise() {
+            const overlay = document.getElementById('overlay');
+            overlay.style.opacity = '0';
+            
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                
+                const letter = document.getElementById('mainLetter');
+                letter.classList.add('pop-out-animation');
+                
+                // ✨ SHOW SMALL SECRET BUTTON
+                document.getElementById('secretBtn').style.display = 'block';
+                
+                // Play music
+                document.getElementById('bgMusic').play().catch(e => console.log("Click again to play music"));
+                
+                // Start falling items
+                setInterval(createFallingItem, 200);
+
+                // Spawn flying butterflies
+                spawnButterflies();
+            }, 600);
+        }
+
+        function createFallingItem() {
+            const item = document.createElement('div');
+            const elements = ['❤️', '💖', '💓', '💗', '🌸', '🌹', '🌺', '✨'];
+            item.classList.add('falling-item');
+            item.innerHTML = elements[Math.floor(Math.random() * elements.length)];
+            
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.animationDuration = Math.random() * 3 + 4 + 's';
+            item.style.opacity = Math.random() * 0.7 + 0.3;
+            item.style.fontSize = Math.random() * 20 + 15 + 'px';
+            
+            document.body.appendChild(item);
+            setTimeout(() => item.remove(), 7000);
+        }
+
+        // 🦋 FLYING BUTTERFLY FUNCTION
+        function spawnButterflies() {
+            const butterflyTypes = ['🦋', '🦋', '🌸', '✨'];
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    const bfly = document.createElement('div');
+                    bfly.className = 'butterfly';
+                    bfly.innerHTML = butterflyTypes[Math.floor(Math.random() * butterflyTypes.length)];
+                    bfly.style.animationDelay = `${i * 2.5}s`;
+                    bfly.style.fontSize = `${30 + Math.random() * 20}px`;
+                    document.body.appendChild(bfly);
+                    setTimeout(() => bfly.remove(), 8000);
+                }, i * 2000);
+            }
+        }
+
+        // 📜 TOGGLE HIDDEN LETTER
+        function toggleLetter() {
+            const sideLetter = document.getElementById('sideLetter');
+            sideLetter.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
